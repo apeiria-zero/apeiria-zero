@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 220" width="100%" role="img" aria-label="Personal Repository Language Telemetry">
+  <defs>
+    <pattern id="crtLines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="2" fill="#000000" fill-opacity="0.26"/>
+    </pattern>
+    <linearGradient id="barCyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00f0ff"/>
+      <stop offset="100%" stop-color="#7aa2f7"/>
+    </linearGradient>
+    <linearGradient id="barPurple" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#bd93f9"/>
+      <stop offset="100%" stop-color="#ff2a85"/>
+    </linearGradient>
+    <linearGradient id="barPink" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff2a85"/>
+      <stop offset="100%" stop-color="#ff9e64"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    .mono {
+      font-family: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Fira Code', Menlo, Monaco, Consolas, monospace;
+    }
+    .wave {
+      stroke-dasharray: 220;
+      animation: dash 4s linear infinite;
+    }
+    .led {
+      animation: blinkLed 1.8s infinite ease-in-out;
+    }
+    @keyframes dash {
+      from { stroke-dashoffset: 440; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes blinkLed {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+  </style>
+
+  <!-- Card Frame -->
+  <rect x="2" y="2" width="916" height="216" rx="12" fill="#0a0b12" stroke="#24283b" stroke-width="1.5"/>
+  <rect x="2" y="2" width="916" height="34" rx="12" fill="#101320"/>
+  <rect x="2" y="24" width="916" height="12" fill="#101320"/>
+  <line x1="2" y1="36" x2="918" y2="36" stroke="#24283b" stroke-width="1.5"/>
+
+  <!-- Header Chrome -->
+  <circle cx="22" cy="19" r="4" fill="#ff2a85"/>
+  <circle cx="36" cy="19" r="4" fill="#e0af68"/>
+  <circle cx="50" cy="19" r="4" fill="#00f0ff" class="led"/>
+  <text x="70" y="23" class="mono" font-size="12" font-weight="700" fill="#c0caf5" letter-spacing="1.4">TELEMETRY // PERSONAL_WORKSPACE_LANGS</text>
+  <text x="898" y="23" text-anchor="end" class="mono" font-size="11" fill="#565f89" letter-spacing="1">SCOPE: OWNER_ONLY [NO-ORG]</text>
+
+  <!-- Left Column: Primary Stack Segmented Bars -->
+  <g class="mono" font-size="12">
+    <!-- Python -->
+    <text x="26" y="68" fill="#00f0ff" font-weight="700">PYTHON</text>
+    <text x="155" y="68" fill="#565f89" font-size="11">Scripting / Tooling / AI</text>
+    <rect x="26" y="75" width="390" height="10" rx="2" fill="#161928"/>
+    <rect x="26" y="75" width="332" height="10" rx="2" fill="url(#barCyan)"/>
+
+    <!-- C# & Shaders -->
+    <text x="26" y="112" fill="#bd93f9" font-weight="700">C# / HLSL</text>
+    <text x="155" y="112" fill="#565f89" font-size="11">Desktop / Engine / Shaders</text>
+    <rect x="26" y="119" width="390" height="10" rx="2" fill="#161928"/>
+    <rect x="26" y="119" width="235" height="10" rx="2" fill="url(#barPurple)"/>
+
+    <!-- Rust -->
+    <text x="26" y="156" fill="#ff2a85" font-weight="700">RUST</text>
+    <text x="155" y="156" fill="#565f89" font-size="11">Memory-Safe Systems</text>
+    <rect x="26" y="163" width="390" height="10" rx="2" fill="#161928"/>
+    <rect x="26" y="163" width="165" height="10" rx="2" fill="url(#barPink)"/>
+  </g>
+
+  <!-- Center Vertical Divider -->
+  <line x1="446" y1="50" x2="446" y2="196" stroke="#1f2335" stroke-width="1" stroke-dasharray="4 4"/>
+
+  <!-- Right Column: Web, Low-Level & Oscilloscope Mini Display -->
+  <g class="mono" font-size="12">
+    <!-- TypeScript / Web -->
+    <text x="472" y="68" fill="#00f0ff" font-weight="700">TYPESCRIPT / WEB</text>
+    <text x="645" y="68" fill="#565f89" font-size="11">HTML / CSS / JS / AppSec</text>
+    <rect x="472" y="75" width="416" height="10" rx="2" fill="#161928"/>
+    <rect x="472" y="75" width="260" height="10" rx="2" fill="url(#barCyan)"/>
+
+    <!-- C / C++ / ASM -->
+    <text x="472" y="112" fill="#bd93f9" font-weight="700">C / C++ / ASM</text>
+    <text x="645" y="112" fill="#565f89" font-size="11">Binary / Reversing / Low-Level</text>
+    <rect x="472" y="119" width="416" height="10" rx="2" fill="#161928"/>
+    <rect x="472" y="119" width="185" height="10" rx="2" fill="url(#barPurple)"/>
+
+    <!-- Retro Oscilloscope / Shell & Containers Readout Box -->
+    <rect x="472" y="146" width="416" height="44" rx="5" fill="#07080e" stroke="#1f2335"/>
+    <text x="486" y="165" fill="#9aa5ce" font-size="11">AUX :: SHELL / DOCKER / GO / JAVA / MAKE</text>
+    <text x="486" y="181" fill="#00f0ff" font-size="11">SIGNAL: NOMINAL</text>
+    <!-- Animated Retro Waveform -->
+    <path d="M 675 168 L 695 168 L 703 155 L 712 181 L 720 160 L 728 174 L 736 168 L 765 168 L 773 153 L 782 182 L 790 164 L 798 168 L 872 168"
+          fill="none" stroke="#00f0ff" stroke-width="1.6" class="wave"/>
+  </g>
+
+  <!-- Subtle CRT Scanlines -->
+  <rect x="2" y="2" width="916" height="216" rx="12" fill="url(#crtLines)"/>
+</svg>

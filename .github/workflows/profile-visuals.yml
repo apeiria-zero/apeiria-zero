@@ -1,0 +1,60 @@
+name: Generate Retro-Cyber Profile Visuals
+
+on:
+  schedule:
+    # Run once daily at 18:15 UTC (03:15 JST)
+    - cron: "15 18 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - master
+      - main
+    paths:
+      - ".github/workflows/profile-visuals.yml"
+
+# Least-privilege: scoped strictly to this repository's contents.
+# No Personal Access Token (PAT), zero access to Organizations or other private repos.
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate 8-bit Cyber Contribution Snake (SVG)
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/github-snake-cyber.svg?palette=github-dark&color_snake=#ff2a85&color_dots=#131522,#2b1c50,#6e2cf2,#bd93f9,#00f0ff
+            dist/github-snake-light.svg?color_snake=#ff2a85&color_dots=#ebedf0,#d8b4fe,#a855f7,#6366f1,#06b6d4
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Generate 3D Neon Contribution Graphs (SVG)
+        uses: yoshi389111/github-profile-3d-contrib@v0.9.3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
+
+      - name: Publish SVGs to clean orphan 'output' branch
+        run: |
+          mkdir -p /tmp/profile_out
+          cp -r dist/* /tmp/profile_out/
+          cp -r profile-3d-contrib /tmp/profile_out/profile-3d-contrib
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git checkout --orphan output_tmp
+          git rm -rf .
+          rm -rf dist profile-3d-contrib
+
+          cp -r /tmp/profile_out/* .
+          git add -A
+          git commit -m "chore: update retro-cyber contribution visuals"
+          git push --force origin HEAD:output
